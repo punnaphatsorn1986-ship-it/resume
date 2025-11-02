@@ -1,0 +1,129 @@
+/*
+ * =========================================
+ * CUSTOM RESUME STYLE
+ * =========================================
+ */
+
+/* --- 1. Global & Typography --- */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+
+body {
+    font-family: 'Lato', sans-serif;
+    color: #333; /* สีเทาเข้ม จะดูนุ่มนวลกว่าสีดำสนิท */
+}
+
+/* ทำให้การเลื่อนหน้าจอ (Anchor Link) นุ่มนวล */
+html {
+    scroll-behavior: smooth;
+    /* Requirement: กัน Navbar บังเนื้อหา (ย้ายมาจากใน <style>) */
+    scroll-padding-top: 56px; 
+}
+
+/* --- 2. Navbar --- */
+/* ปรับแต่ง Navbar ให้ดูเด่นขึ้น */
+.navbar {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-nav .nav-link:hover {
+    color: #0d6efd; /* สี Primary ของ Bootstrap */
+}
+
+/* --- 3. Header (ส่วนแนะนำตัว) --- */
+/* (Bootstrap class 'rounded-circle' และ 'profile-img' 
+   ถูกกำหนดใน index.html แล้ว) */
+.profile-img {
+    border: 5px solid #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* เพิ่มเงาให้รูปดูมีมิติ */
+}
+
+header h1 {
+    color: #004a99; /* ปรับสีชื่อให้เด่น (สีน้ำเงินเข้ม) */
+    font-weight: 700; /* ตัวหนา */
+}
+
+header em {
+    color: #555; /* ปรับสีสาขาให้อ่อนลงเล็กน้อย */
+    font-style: normal; /* ทำให้ em ไม่เอียง (ถ้าต้องการ) */
+}
+
+
+/* --- 4. Sections --- */
+section {
+    padding: 60px 0;
+}
+
+/* สลับสีพื้นหลังของแต่ละ section */
+/* (Bootstrap ทำได้ด้วย .bg-light แต่การใช้ CSS โดยตรงจะยืดหยุ่นกว่า) */
+section:nth-of-type(even) {
+    background-color: #f8f9fa; /* สีเทาอ่อน */
+}
+
+/* สไตล์หัวข้อ H2 ของแต่ละ Section */
+section h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 15px; /* เพิ่มช่องว่างสำหรับเส้นใต้ */
+}
+
+/* เส้นขีดเส้นใต้ H2 (เพิ่มความสวยงาม) */
+section h2::after {
+    content: ''; /* สิ่งที่จำเป็นสำหรับ pseudo-element */
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%); /* จัดให้อยู่กึ่งกลาง */
+    width: 60px;
+    height: 3px;
+    background-color: #0d6efd; /* สี Primary ของ Bootstrap */
+}
+
+/* --- 5. Skills Section --- */
+/* ปรับแต่ง <ul> ให้ดูเหมือน "Tags" */
+#skills ul {
+    list-style-type: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap; /* ทำให้ปัดขึ้นบรรทัดใหม่เมื่อจอแคบ */
+    justify-content: center; /* จัดกลาง */
+}
+
+#skills ul li {
+    background-color: #e0e0e0;
+    color: #333;
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 20px; /* ทำให้ขอบมน */
+    font-weight: 500;
+}
+
+/* --- 6. Contact Section --- */
+/* * Requirement: ใช้ <ol> 
+ * แต่ <ol> เริ่มต้นจะมีเลข 1. 2. 3. ซึ่งไม่สวย
+ * เราจะใช้ CSS เพื่อซ่อนตัวเลข และจัดรูปแบบใหม่ครับ
+ */
+#contact ol {
+    list-style-type: none; /* ซ่อนตัวเลข 1. 2. 3. */
+    padding-left: 0;
+    max-width: 500px; /* จำกัดความกว้างไม่ให้ดูกว้างไป */
+    margin: 20px auto 0 auto; /* จัดกลาง */
+}
+
+#contact ol li {
+    background-color: #f8f9fa; /* สีพื้นหลัง (ถ้า section นี้ไม่มี) */
+    border-left: 4px solid #0d6efd; /* ขีดสีน้ำเงินด้านซ้าย */
+    padding: 10px 15px;
+    margin-bottom: 10px;
+}
+
+/* จัดการอีเมล (ถ้าใช้รูปแทน @) */
+#contact .email-display {
+    display: flex;
+    align-items: center; /* จัดให้อยู่กลางแนวตั้ง */
+}
+
+#contact .email-display img {
+    margin: 0 2px; /* เว้นระยะซ้ายขวาของรูป @ */
+}
